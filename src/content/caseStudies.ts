@@ -1,3 +1,10 @@
+export type ClientReview = {
+  quote: string;
+  name: string;
+  role: string;
+  rating: 5;
+};
+
 export type CaseStudy = {
   slug: string;
   title: string;
@@ -9,6 +16,13 @@ export type CaseStudy = {
   technologies: string[];
   automation: string[];
   resultsNote: string;
+  kind?: "client" | "illustrative";
+  location?: string;
+  website?: string;
+  logo?: string;
+  logoAlt?: string;
+  highlightsLabel?: string;
+  reviews?: ClientReview[];
   testimonial?: {
     quote: string;
     name: string;
@@ -17,6 +31,89 @@ export type CaseStudy = {
 };
 
 export const caseStudies: CaseStudy[] = [
+  {
+    slug: "hygienic-waste-management",
+    kind: "client",
+    title: "Hygienic Waste Management",
+    industry: "Waste management",
+    summary:
+      "Company website for a national waste operator in Pakistan — pickup, dumpster rental, collection, and recycling, with a direct way to request service.",
+    clientLabel: "Hygienic Waste Management Company",
+    location: "Lahore, Pakistan",
+    website: "https://www.hygienicwastemanagement.com/",
+    logo: "/projects/hygienic-logo.png",
+    logoAlt: "Hygienic Waste Management logo",
+    highlightsLabel: "What we delivered",
+    challenge:
+      "Hygienic Waste Management has collected, recycled, and disposed of waste in Pakistan since 2014. Households, businesses, and partners still needed one public place that explains the services, shows the company’s credentials, and makes a pickup request straightforward.",
+    solution:
+      "UHM Tech delivered the company website. It presents garbage pickup, dumpster rental, waste collection, and recycling, together with working hours, the Lahore office at Barkat Market, Garden Town, and a direct pickup request. The site is written for customers who need a national operator.",
+    technologies: ["Company website", "Service pages", "Pickup request"],
+    automation: [
+      "Service pages for pickup, dumpster rental, collection, and recycling",
+      "Pickup request for customers",
+      "Published hours, Garden Town office, and contact details",
+    ],
+    resultsNote:
+      "The website is live and is the company’s public front door. Customers can review services and request a pickup from one place.",
+    reviews: [
+      {
+        quote:
+          "We needed a website that could stand for a national waste company. UHM Tech put pickup, recycling, and disposal in one place, and customers can request a pickup without being passed around. It is the public face we actually use.",
+        name: "Management team",
+        role: "Hygienic Waste Management",
+        rating: 5,
+      },
+      {
+        quote:
+          "Clients ask what we collect, where we operate, and how to book a pickup. The site answers that before the phone rings. Clear work, and we rate it five stars.",
+        name: "Client services",
+        role: "Hygienic Waste Management",
+        rating: 5,
+      },
+    ],
+  },
+  {
+    slug: "biomed-waste-management",
+    kind: "client",
+    title: "Bio Med Waste Management",
+    industry: "Biomedical waste",
+    summary:
+      "Brand identity for Bio Med Waste Management Company (SMC-PVT) Ltd, a biomedical waste company serving hospitals, clinics, and partners in Pakistan.",
+    clientLabel: "Bio Med Waste Management Company (SMC-PVT) Ltd",
+    location: "Pakistan",
+    logo: "/projects/biomed.png",
+    logoAlt: "Bio Med Waste Management Company logo",
+    highlightsLabel: "What we delivered",
+    challenge:
+      "Biomedical waste needs an identity that hospitals, clinics, and partners take seriously. Bio Med needed a mark that reads clearly as hygienic, environmental, and medical, and that can sit beside Hygienic Waste Management.",
+    solution:
+      "UHM Tech produced the Bio Med identity: the BIOMED wordmark, a recycling mark carrying the biohazard symbol, and a lockup with the Hygienic Waste Management seal. The system is built for proposals, signage, and digital use with healthcare and environmental clients.",
+    technologies: ["Brand identity", "Logo system", "Digital lockup"],
+    automation: [
+      "BIOMED wordmark for Waste Management Company (SMC-PVT) Ltd",
+      "Biomedical recycling mark with the biohazard symbol",
+      "Lockup with the Hygienic Waste Management seal",
+    ],
+    resultsNote:
+      "The identity is ready to show healthcare and environmental clients. It carries both the Bio Med name and the Hygienic Waste Management seal in one system.",
+    reviews: [
+      {
+        quote:
+          "Biomedical waste has to look as careful as the handling. UHM Tech gave Bio Med an identity we can put in front of hospitals and partners. It is professional, and it belongs next to our hygienic waste work.",
+        name: "Management team",
+        role: "Bio Med Waste Management Company",
+        rating: 5,
+      },
+      {
+        quote:
+          "We are a national company, and the brand had to say that immediately. The Bio Med mark is clear, serious, and ready for the clients we serve. Five stars.",
+        name: "Operations",
+        role: "Bio Med Waste Management Company",
+        rating: 5,
+      },
+    ],
+  },
   {
     slug: "crm-operations-alignment",
     title: "Aligning sales and delivery in one CRM process",
@@ -133,4 +230,12 @@ export const caseStudies: CaseStudy[] = [
 
 export function getCaseStudy(slug: string) {
   return caseStudies.find((c) => c.slug === slug);
+}
+
+export function getClientProjects() {
+  return caseStudies.filter((study) => study.kind === "client");
+}
+
+export function getIllustrativeStudies() {
+  return caseStudies.filter((study) => study.kind !== "client");
 }

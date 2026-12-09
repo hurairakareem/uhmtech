@@ -1,5 +1,5 @@
 import Link from "next/link";
-import type { CaseStudy } from "@/content/caseStudies";
+import type { CaseStudy, ClientReview } from "@/content/caseStudies";
 import type { Industry } from "@/content/industries";
 import type { Product } from "@/content/products";
 import type { BlogPost } from "@/content/blog";
@@ -113,7 +113,92 @@ export function ProductCard({ product }: { product: Product }) {
   );
 }
 
+export function StarRating({ rating = 5 }: { rating: number }) {
+  return (
+    <p className="star-rating" aria-label={`${rating} out of 5 stars`}>
+      {Array.from({ length: 5 }, (_, index) => (
+        <span key={index} aria-hidden="true">
+          {index < rating ? "★" : "☆"}
+        </span>
+      ))}
+    </p>
+  );
+}
+
+export function ClientReviewCard({ review }: { review: ClientReview }) {
+  return (
+    <figure className="card card-static px-7 py-8">
+      <StarRating rating={review.rating} />
+      <blockquote className="mt-4 text-sm leading-7 text-ink">“{review.quote}”</blockquote>
+      <figcaption className="mt-4 text-sm">
+        <span className="font-bold">{review.name}</span>
+        <span className="block text-muted">{review.role}</span>
+      </figcaption>
+    </figure>
+  );
+}
+
+export function NationalProjectCard({ item, linked = false }: { item: CaseStudy; linked?: boolean }) {
+  const featuredReview = item.reviews?.[0];
+  const body = (
+    <>
+      {item.logo ? (
+        <div className="project-logo">
+          <img src={item.logo} alt={item.logoAlt ?? `${item.title} logo`} />
+        </div>
+      ) : null}
+      <div className="project-card-body">
+        <p className="text-xs font-bold uppercase tracking-widest text-accent">
+          National project · {item.location ?? "Pakistan"}
+        </p>
+        <h3 className="mt-3 text-2xl font-bold leading-tight">{item.title}</h3>
+        <StarRating rating={5} />
+        <p className="mt-4 text-sm leading-7 text-muted">{item.summary}</p>
+        {featuredReview ? (
+          <blockquote className="project-quote">
+            “{featuredReview.quote}”
+            <footer>
+              <span className="font-bold text-ink">{featuredReview.name}</span>
+              <span className="text-muted"> · {featuredReview.role}</span>
+            </footer>
+          </blockquote>
+        ) : null}
+        {linked ? (
+          <span className="mt-6 inline-flex items-center text-sm font-bold text-accent">
+            View project <span className="ml-2">↗</span>
+          </span>
+        ) : (
+          <div className="project-card-actions">
+            <Link href={`/case-studies/${item.slug}`} className="btn btn-primary">
+              View project
+            </Link>
+            {item.website ? (
+              <a href={item.website} className="btn btn-secondary" target="_blank" rel="noopener noreferrer">
+                Visit website
+              </a>
+            ) : null}
+          </div>
+        )}
+      </div>
+    </>
+  );
+
+  if (linked) {
+    return (
+      <Link href={`/case-studies/${item.slug}`} className="card card-static project-card project-card-link">
+        {body}
+      </Link>
+    );
+  }
+
+  return <article className="card card-static project-card">{body}</article>;
+}
+
 export function CaseStudyCard({ item }: { item: CaseStudy }) {
+  if (item.kind === "client") {
+    return <NationalProjectCard item={item} linked />;
+  }
+
   return (
     <Link href={`/case-studies/${item.slug}`} className="card work-card block p-6 sm:p-8">
       <div>

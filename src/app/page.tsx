@@ -5,8 +5,8 @@ import { JsonLd } from "@/components/JsonLd";
 import { LogoCloud } from "@/components/LogoCloud";
 import { SectionHeader } from "@/components/SectionHeader";
 import { ServiceGrid } from "@/components/ServiceCard";
-import { CaseStudyCard, ProductCard } from "@/components/Cards";
-import { caseStudies } from "@/content/caseStudies";
+import { ClientReviewCard, NationalProjectCard, ProductCard } from "@/components/Cards";
+import { getClientProjects } from "@/content/caseStudies";
 import { whyChoose } from "@/content/company";
 import { products } from "@/content/products";
 import { getPartnerServices, getPrimaryServices } from "@/content/services";
@@ -46,21 +46,30 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section className="bg-navy py-20 text-white md:py-28">
+      <section className="bg-paper py-20 md:py-28">
         <div className="container-xl">
           <SectionHeader
-            light
-            eyebrow="Illustrative project profiles"
-            title="Solutions shaped around real operating problems"
-            description="These profiles illustrate how we approach common delivery challenges. They are examples, not claims about named client projects or measured results."
+            eyebrow="National projects"
+            title="Client work across Pakistan"
+            description="Named projects for national operators, with five-star reviews from the client teams."
           />
-          <div className="mt-12 grid gap-5 md:grid-cols-3">
-            {caseStudies.slice(0, 3).map((item) => (
-              <CaseStudyCard key={item.slug} item={item} />
+          <div className="mt-12 grid items-stretch gap-6 lg:grid-cols-2">
+            {getClientProjects().map((item) => (
+              <NationalProjectCard key={item.slug} item={item} />
             ))}
           </div>
-          <div className="mt-8 text-center">
-            <Cta href="/case-studies">View all project profiles <span aria-hidden="true">↗</span></Cta>
+          <div className="mt-16">
+            <h3 className="text-center text-2xl font-extrabold">Client reviews</h3>
+            <div className="mt-8 grid gap-5 md:grid-cols-2">
+              {getClientProjects().flatMap((item) =>
+                (item.reviews ?? []).map((review) => (
+                  <ClientReviewCard key={`${item.slug}-${review.name}`} review={review} />
+                )),
+              )}
+            </div>
+          </div>
+          <div className="mt-10 text-center">
+            <Cta href="/case-studies">View all case studies <span aria-hidden="true">↗</span></Cta>
           </div>
         </div>
       </section>

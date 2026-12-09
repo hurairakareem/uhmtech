@@ -52,7 +52,7 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${plusJakarta.variable} ${plusJakarta.className}`}>
+    <html lang="en" className={`${plusJakarta.variable} ${plusJakarta.className}`} suppressHydrationWarning>
       <head>
         <style
           dangerouslySetInnerHTML={{
@@ -94,7 +94,12 @@ img{max-width:100%;height:auto}
         />
         <link rel="stylesheet" href="/critical.css" />
       </head>
-      <body className={`${plusJakarta.className} antialiased`}>
+      <body className={`${plusJakarta.className} antialiased`} suppressHydrationWarning>
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `(function(){function bad(name){return name==="bis_skin_checked"||name==="bis_register"||name==="katalonextensionid"||name.indexOf("bis_")===0||name.indexOf("__processed_")===0}function strip(el){if(!el||el.nodeType!==1||!el.getAttributeNames)return;var names=el.getAttributeNames();for(var i=0;i<names.length;i++){if(bad(names[i]))el.removeAttribute(names[i])}}function walk(node){if(!node||node.nodeType!==1)return;strip(node);var kids=node.children;for(var i=0;i<kids.length;i++)walk(kids[i])}var root=document.documentElement;var obs=new MutationObserver(function(list){for(var i=0;i<list.length;i++){var rec=list[i];if(rec.type==="attributes"&&bad(rec.attributeName))rec.target.removeAttribute(rec.attributeName);var added=rec.addedNodes;for(var j=0;j<added.length;j++)walk(added[j])}});obs.observe(root,{subtree:true,childList:true,attributes:true});walk(root);function stop(){walk(root);obs.disconnect()}if(document.readyState==="complete")setTimeout(stop,0);else window.addEventListener("load",function(){setTimeout(stop,0)})})();`,
+          }}
+        />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{

@@ -1180,6 +1180,84 @@ textarea {
   color: var(--cyan);
 }
 
+.project-card {
+  overflow: hidden;
+  height: 100%;
+  padding: 0;
+}
+
+.project-logo {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 16rem;
+  padding: 1.25rem 1.5rem;
+  background:
+    radial-gradient(circle at 18% 20%, #e7f6ea, transparent 42%),
+    radial-gradient(circle at 82% 0%, #e7f2ff, transparent 46%),
+    var(--paper);
+  border-bottom: 1px solid var(--line);
+}
+
+.project-logo img {
+  display: block;
+  width: 100%;
+  height: 15rem;
+  max-width: 100%;
+  margin: 0 auto;
+  object-fit: contain;
+  object-position: center;
+}
+
+.project-card-body {
+  padding: 1.4rem 1.4rem 1.5rem;
+}
+
+.star-rating {
+  margin-top: 0.85rem;
+  color: #e2a008;
+  letter-spacing: 0.14em;
+  font-size: 1.05rem;
+  line-height: 1;
+}
+
+.project-quote {
+  margin-top: 1.1rem;
+  border-left: 3px solid var(--accent);
+  padding-left: 0.9rem;
+  font-size: 0.92rem;
+  line-height: 1.7;
+  color: var(--ink);
+}
+
+.project-quote footer {
+  display: block;
+  margin-top: 0.65rem;
+  font-size: 0.8rem;
+}
+
+.project-card-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+  margin-top: 1.25rem;
+}
+
+.project-card-link.card-static {
+  transition: transform 220ms ease, border-color 220ms ease, box-shadow 220ms ease;
+}
+
+.project-card-link.card-static:hover {
+  transform: translateY(-4px);
+  border-color: var(--accent);
+  box-shadow: 0 16px 34px color-mix(in srgb, var(--navy) 12%, transparent);
+}
+
+.project-detail-logo {
+  margin-bottom: 1.5rem;
+  border-radius: 0.75rem;
+}
+
 @media (min-width: 768px) {
   .site-footer-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
